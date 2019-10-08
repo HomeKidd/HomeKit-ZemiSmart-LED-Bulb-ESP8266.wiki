@@ -5,6 +5,12 @@ Welcome to the  HomeKit LED Bulb wiki!
 [![Instagram URL](https://img.shields.io/twitter/url/https/www.instagram.com/homekidd?label=Follow&logo=instagram&style=social)](https://www.instagram.com/homekidd) [![FaceBook URL](https://img.shields.io/twitter/url/https/www.facebook.com/HomeKiid?label=Like&logo=facebook&style=social)](https://www.facebook.com/HomeKiid) [![YouTube URL](https://img.shields.io/twitter/url/https/www.youtube.com/channel/UCkqC_6j1uyYVv7SO3jPe7KA?label=Follow&logo=youtube&style=social)](https://www.youtube.com/channel/UCkqC_6j1uyYVv7SO3jPe7KA)
 ------
 
+## Supported Wi-Fi Bulbs
+
+* [ZemiSmart](http://s.click.aliexpress.com/e/pyqI62IG) RGB Wi-Fi Bulb
+* AiLight Wi-Fi Bulb
+* TuyaSmart Wi-Fi Bulb
+
 
 
 ## Basic information

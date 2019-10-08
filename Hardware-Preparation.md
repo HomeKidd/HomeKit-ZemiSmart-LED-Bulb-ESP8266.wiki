@@ -1,3 +1,10 @@
+## Supported Wi-Fi Bulbs
+
+* [ZemiSmart](http://s.click.aliexpress.com/e/pyqI62IG) RGB Wi-Fi Bulb
+* AiLight Wi-Fi Bulb
+* TuyaSmart Wi-Fi Bulb
+
+
 ## GPIO Pins
 
 These lights has solder pads, so for connecting FTDI you should solder 4 _(actually 5)_ wires to them!

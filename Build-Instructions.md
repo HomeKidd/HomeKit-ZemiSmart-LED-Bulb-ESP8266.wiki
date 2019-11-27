@@ -1,69 +1,55 @@
-### SOFTWARE PREPARATION
-[![Donate](https://img.shields.io/badge/Donate-PayPal-green.svg)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=CEYEK69ZYG69S&source=url)<br/><br/>
-We have to install esptool.py on our Mac in order to be able to flash our ESP module. To work with esptool.py, you’ll need either Python 2.7, Python 3.4 or a newer Python installation on your system. We recommend using the latest Python version, so go to [Python’s website](https://www.python.org) and install it in your computer.
+# Installation with OTA
 
-With Python installed, open a Terminal window and install the latest stable esptool.py release with pip:
+1. Download [otaboot.bin](https://github.com/HomeACcessoryKid/life-cycle-manager/releases/download/1.0.0/otaboot.bin), [rboot.bin](https://github.com/SuperHouse/esp-open-rtos/raw/master/bootloader/firmware_prebuilt/rboot.bin) and [blank_config.bin](https://github.com/SuperHouse/esp-open-rtos/raw/master/bootloader/firmware_prebuilt/blank_config.bin).
+2. Connect your device to your FTDI adapter in flash-mode (Normally hold down device button while connecting).
+3. Use [esptool.py](https://github.com/themadinventor/esptool) to flash it in your device:
 
-```shell
-pip install esptool
-```
-
-**Note:** _with some Python installations that command may not work and you’ll receive an error. If that’s the case, try to install esptool.py with:_
-
-
-```shell
-pip3 install esptool
-python -m pip install esptool
-pip2 install esptool
-```
-After installing, you will have esptool.py installed into the default Python executables directory and you should be able to run it with the command esptool.py. In your Terminal window, run the following command:
-
-```shell
-esptool.py
-```
-
-With esptool.py installed on your computer, you can easily flash your ESP8266 board with the firmware.
-
-### Bin Files
-
-
-At first you need to download three bin files [rboot.bin](https://github.com/HomeKidd/Homekit-WS2812B-controller/releases/download/v1.0.1/rboot.bin), [blank_config.bin](https://github.com/HomeKidd/Homekit-WS2812B-controller/releases/download/v1.0.1/blank_config.bin) and [main.bin](https://github.com/HomeKidd/HomeKit-ZemiSmart-LED-Bulb-ESP8266/releases/download/v1.0.1/main.bin). The rboot.bin contains the bootloader for the ESP8266 and the blank_config.bin in just a blank config file and main.bin contains the firmware. Now connect your device to your FTDI adapter in flash-mode.
-
-#### Mirror links: <br/>
-![GitHub tag (latest by date)](https://img.shields.io/github/v/tag/HomeKidd/HomeKit-ZemiSmart-LED-Bulb-ESP8266?color=yellow&label=Latest%20Release)<br/>
-[rboot.bin](https://github.com/HomeKidd/Homekit-WS2812B-controller/releases/download/v1.0.1/rboot.bin)<br/>
-[blank_config.bin](https://github.com/HomeKidd/Homekit-WS2812B-controller/releases/download/v1.0.1/blank_config.bin)<br/>
-[main.bin](https://github.com/HomeKidd/HomeKit-ZemiSmart-LED-Bulb-ESP8266/releases/download/v1.0.1/main.bin)<br/>
-<br/>
-<br/>
-
-### Putting Device Into Flash Mode
-
-To enable ESP8266 firmware flashing GPIO0 pin must be pulled low while powering the device. Conversely, for a normal boot, GPIO0 must be pulled high or floating. Start in FLASH MODE
-
-Go to the directory you made where you put the previously downloaded rboot.bin  blank_config.bin files (e.g Downloads)
-
-Open the Terminal app. Click the Finder icon in your dock. Click Go. Click Utilities. Double-click Terminal. Change to the downloads directory.
-
-You'll need an [USB TTL adapter](http://s.click.aliexpress.com/e/D43l1Z3w) for connecting to the ESP8266. If You using a Wemos D1 Mini only needed is a microUSB cable, the Wemos has TTL adapter built-in.
-
-
-```shell
-cd downloads
-```
-
-**Note:** _If You using an another library for storing the three .bin files, navigate into that library using ```cd``` command :_
-
-Use esptool.py to flash your device. First we need to erase the flash:
-
+First, erase flash:
 ```shell
 esptool.py -p /dev/<your_ESPPort> erase_flash
 ```
+_Normally, your ESPPort will be something like /dev/tty.USB0000_
 
-Normally, your ESPPort will be something like /dev/cu.usbserial-`xxxxxx`. Then, set your device in flash-mode again, and flash the new firmware:
-
+Then, set your device in flash-mode again, and flash the new firmware:
 ```shell
-esptool.py -p /dev/cu.wchusbserial1420 --baud 115200 write_flash -fs 8m -fm dout -ff 40m 0x0 rboot.bin 0x1000 blank_config.bin 0x2000 main.bin
+esptool.py -p /dev/<your_ESPPort> --baud 115200 write_flash -fs 1MB -fm dout -ff 40m \
+0x0 rboot.bin 0x1000 blank_config.bin 0x2000 otaboot.bin
+```
+Note: If you use an old version of esptool, you must change `-fs 1MB` to `-fs 8m`.
+
+4. You must configure wifi network and OTA repository.
+To configure wifi settings, device generates its own Wifi in AP mode. You must connect to it in order to setup your wifi network. Simply take your iOS device, go to Setting -> Wi-Fi, and search a SSID with **LCM-** followed of last MAC address, connect to it, and wait a few seconds until a web appears showing you all wifi networks that the device has found. Select yours, and enter password. **Don't touch Join button yet!!**
+
+Now, you must configure OTA repository as well. It's very important that you configure it right, because you can not change it in the future (If you make a mistake, you must erase and flash device again).
+
+**Important!!! Make sure to copy this as it is shown!!! Its case-sensitive!**
+
+* OTA repository for **Contact Sensor**:
+```shell
+HomeKidd/HomeKit-ZemiSmart-LED-Bulb-ESP8266
 ```
 
-[![paypal](https://www.paypalobjects.com/en_US/i/btn/btn_donateCC_LG.gif)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=CEYEK69ZYG69S&source=url)
+* OTA binary file:
+```shell
+main.bin
+```
+
+5. To finish initial setup, click Join button and wait about 7 minutes until process finish (While installation is working, device doesn't show anything, and buttons don't work). After that, LED turns on for a couple of seconds and you will be able to add your accessory to your HomeKit ecosystem using Home App.
+
+**_Note:_** _If installation fails, you must start all process again from step 2._
+
+<img src="https://github.com/HomeKidd/ESP8266-HomeKit-Contact-Sensor-Elgato-Eve-Door-Window/raw/master/images/custom_ota.PNG" width="350"/> </br></br>
+
+**_Note2:_** _LCM-xxxx UI will looks different because my custom version is still under development._
+
+# Installation without OTA
+
+**Please DONT use the Firmware update button when using it without OTA, it may brick the ESP and re-flashing is needed!!!! It will be fixed as soon as possible 😄**
+
+
+Download **main.bin** file from [Releases](https://github.com/HomeKidd/ESP8266-HomeKit-Contact-Sensor-Elgato-Eve-Door-Window/releases/latest), [rboot.bin](https://github.com/SuperHouse/esp-open-rtos/raw/master/bootloader/firmware_prebuilt/rboot.bin) and [blank_config.bin](https://github.com/SuperHouse/esp-open-rtos/raw/master/bootloader/firmware_prebuilt/blank_config.bin).
+
+Then, continue with point 2 of [Installation with OTA](#installation-with-ota) replacing **otaboot.bin** with **main.bin**, and ignore OTA configuration part. 
+
+
+**_Note:_** _If pairing fails, you can unpower your device, repower it, and start HomeKit setup again (Wifi settings keep configured)._
